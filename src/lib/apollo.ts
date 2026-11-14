@@ -5,23 +5,18 @@ import {
   CombinedProtocolErrors,
   ServerError,
 } from "@apollo/client/errors";
+import { getCookie } from './csrf';
 
 export const apiUrl: string = import.meta.env.VITE_API_GRAPHQL_URL
 
 let logoutCallback: (() => void) | null = null
 export const setLogoutCallback = (cb: () => void) => { logoutCallback = cb }
 
-export const setLogoutCallback = (cb: () => void) => {
-  logoutCallback = cb
-}
 
-// El Gateway (Spring for GraphQL) clasifica cada error con ErrorType
-// y lo serializa en extensions.classification. UNAUTHORIZED es lo
-// que usa Spring cuando falta o expiró el JWT (AuthenticationException).
 const isAuthError = (extensions?: Record<string, unknown>) =>
   extensions?.classification === 'UNAUTHORIZED'
 
-const errorLink = new ErrorLink(({ error, operation }) => {
+export const errorLink = new ErrorLink(({ error, operation }) => {
   if (CombinedGraphQLErrors.is(error)) {
     const shouldLogout = error.errors.some(({ extensions }) => isAuthError(extensions))
 

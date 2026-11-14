@@ -1,9 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { RegisterPage } from '../pages/Auth/RegisterPage'
-import { LoginPage } from '../pages/Auth/LoginPage'
 import HomePage from '../pages/Home/Home'
 import ChatPage from '@/features/chat/ChatPage'
+import LandingPage from '@/pages/Landing/Landing'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
     const { isAuthenticated } = useAuth()
@@ -16,7 +15,7 @@ export function AppRouter() {
         <BrowserRouter>
             <Routes>
                 {/* Rutas públicas */}
-                <Route path="/dashboard" element={<div><h1>Dashboard Page</h1>{LoginButton()}</div>} />
+                <Route path="/dashboard" element={<div><LandingPage></LandingPage></div>} />
 
                 {/* Rutas protegidas */}
                 <Route path="/" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />

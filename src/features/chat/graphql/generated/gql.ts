@@ -19,6 +19,7 @@ type Documents = {
     "\n  mutation SendMessage($conversationId: ID!, $content: String!) {\n    sendMessage(conversationId: $conversationId, content: $content) {\n      id conversationId senderId content sentAt\n    }\n  }\n": typeof types.SendMessageDocument,
     "\n  mutation StartConversation($participantIds: [ID!]!) {\n    startConversation(participantIds: $participantIds) { id ownerId participantIds createdAt }\n  }\n": typeof types.StartConversationDocument,
     "\n  subscription MessageAdded($conversationId: ID!) {\n    messageAdded(conversationId: $conversationId) {\n      id conversationId senderId content sentAt\n    }\n  }\n": typeof types.MessageAddedDocument,
+    "\n  mutation HideConversation($conversationId: ID!) { hideConversation(conversationId: $conversationId) }\n": typeof types.HideConversationDocument,
 };
 const documents: Documents = {
     "\n  query FindConversations { findConversations { id ownerId participantIds createdAt } }\n": types.FindConversationsDocument,
@@ -26,6 +27,7 @@ const documents: Documents = {
     "\n  mutation SendMessage($conversationId: ID!, $content: String!) {\n    sendMessage(conversationId: $conversationId, content: $content) {\n      id conversationId senderId content sentAt\n    }\n  }\n": types.SendMessageDocument,
     "\n  mutation StartConversation($participantIds: [ID!]!) {\n    startConversation(participantIds: $participantIds) { id ownerId participantIds createdAt }\n  }\n": types.StartConversationDocument,
     "\n  subscription MessageAdded($conversationId: ID!) {\n    messageAdded(conversationId: $conversationId) {\n      id conversationId senderId content sentAt\n    }\n  }\n": types.MessageAddedDocument,
+    "\n  mutation HideConversation($conversationId: ID!) { hideConversation(conversationId: $conversationId) }\n": types.HideConversationDocument,
 };
 
 /**
@@ -62,6 +64,10 @@ export function graphql(source: "\n  mutation StartConversation($participantIds:
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  subscription MessageAdded($conversationId: ID!) {\n    messageAdded(conversationId: $conversationId) {\n      id conversationId senderId content sentAt\n    }\n  }\n"): (typeof documents)["\n  subscription MessageAdded($conversationId: ID!) {\n    messageAdded(conversationId: $conversationId) {\n      id conversationId senderId content sentAt\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation HideConversation($conversationId: ID!) { hideConversation(conversationId: $conversationId) }\n"): (typeof documents)["\n  mutation HideConversation($conversationId: ID!) { hideConversation(conversationId: $conversationId) }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

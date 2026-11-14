@@ -33,3 +33,7 @@ export const MESSAGE_ADDED = graphql(`
     }
   }
 `)
+
+export const HIDE_CONVERSATION = graphql(`
+  mutation HideConversation($conversationId: ID!) { hideConversation(conversationId: $conversationId) }
+`)
