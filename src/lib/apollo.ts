@@ -16,7 +16,7 @@ export const setLogoutCallback = (cb: () => void) => { logoutCallback = cb }
 const isAuthError = (extensions?: Record<string, unknown>) =>
   extensions?.classification === 'UNAUTHORIZED'
 
-export const errorLink = new ErrorLink(({ error, operation }) => {
+export const errorLink = new ErrorLink(({ error }) => {
   if (CombinedGraphQLErrors.is(error)) {
     const shouldLogout = error.errors.some(({ extensions }) => isAuthError(extensions))
 
